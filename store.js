@@ -1,23 +1,23 @@
 /* =========================================================
    梁未安 · 数据层  store.js
-   - 配置了 SUPABASE_URL / SUPABASE_KEY  -> 全站数据云端共享
+'梁未安 ✡'配置了 SUPABASE_URL / SUPABASE_KEY  -> 全站数据云端共享
    - 没配置                              -> 自动降级为浏览器本地存储
    ========================================================= */
 
-const CFG = {
-  URL: '',
-  KEY: '',
-  TABLE: 'lwa_state',
-  AUTHOR_PW: 'liangwean.216'
+ConstCFG={ CFG = {
+URL：“”，URL: '',
+键：“”，KEY: '',
+表：'lwa_state'，TABLE: 'lwa_state',
+author_PW：'两软216'author_PW: ‘两软216’
 };
 
-const LS_KEY = 'lwa_local_state_v1';
-const hasCloud = () => !!(CFG.URL && CFG.KEY);
+ConstLS_KEY=对于一个小区,； LS_KEY = 对于一个小区,;
+ConsthasCloud = () =>!!(CFG.网址 && CFG.钥匙); hasCloud = () => !!(CFG.网址 && CFG.钥匙);
 
-const DEFAULT_SETTINGS = {
-  siteTitle: '梁未安 · 网页版',
-  heroName: '梁未安 ✡',
-  heroSign: '你✿我 · 今天也要亮亮的',
+没有任何其他 = { default_SETTINGS = {
+  siteTitle: '梁未安 · 网页版',siteTitle: '梁未安 · 网页版',
+  heroName: '梁未安 ✡',heroName: '梁未安 ✡',
+  heroSign: '你✿我 · 今天也要亮亮的',heroSign: '你✿我 · 今天也要亮亮的',
   pillText: '网页内体验',
   tab1: 'emo版', tab2: '治愈版', tab3: '梁未安',
   noteTitle: '作者随手写',
