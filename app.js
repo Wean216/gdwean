@@ -1,39 +1,39 @@
 /* 梁未安 · 交互逻辑（置顶版） */
-const $ = s => document.querySelector(s);
-const $$ = s => Array.from(document.querySelectorAll(s));
-const esc = t => DB.esc(t);
-const ME = localStorage.getItem('lwa_me') || (() => { const i = DB.uid(); localStorage.setItem('lwa_me', i); return i; })();
-const arr = k => JSON.parse(localStorage.getItem(k) || '[]');
+现在=s=>文档.querySelector(s)； $ = s => 文档.querySelector(s);
+const $$ = s => 数组.从……起(文档.querySelectorAll(s));
+const ESC = t => DB.ESC(t);
+const 我 = localStorage.getitem('lwa_me') || (() => { const i = DB.uid(); localStorage.setItem('lwa_me', i); return i; })();
+const ARR = k => JSON.解析(localStorage.getitem(k) || '[]');
 const likeKey = t => 'lwa_like_' + t, favKey = t => 'lwa_fav_' + t;
-const isAuthor = () => sessionStorage.getItem('lwa_author') === '1';
-let S = null, view = { page: 'home', tab: '梁未安', filter: 'all', cur: null }, audio = null;
-const st = () => (S && S.settings) || DEFAULT_SETTINGS;
+const isAuthor = () => sessionStorage.getitem('lwa_author') === '1';
+让 没有 = 无效的, 观点 = { 页面: '主页', 标签页: '梁未安', filter: 'all', cur: 无效的 }, audio = 无效的;
+const 圣 = () => (没有 && 没有.设置) || default_SETTINGS;
 
 // 置顶优先，再按时间倒序
-const byTime = (a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0) || String(b.time || '').localeCompare(String(a.time || ''));
-const toast = t => { const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); requestAnimationFrame(() => e.classList.add('on')); setTimeout(() => { e.classList.remove('on'); setTimeout(() => e.remove(), 300); }, 1800); };
+const bytime = (一个, b) => (b.top ? 1 : 0) - (一个.top ? 1 : 0) || String(b.time || '').localeCompare(String(一个.time || ''));
+const toast = t => { const e = 文档.createElement('div'); e.className = 'toast'; e.textContent = t; 文档.body.appendChild(e); requestAnimationFrame(() => e.classList.add('on')); setTimeout(() => { e.classList.remove('on'); setTimeout(() => e.remove(), 300); }, 1800); };
 
-async function boot() {
-  S = await DB.get();
-  bindNav();
-  render();
-  pv();
+其他 功能 靴子() {
+  没有 = 等候 DB.得到();
+bindNav()；
+  提供();
+光伏()；
   petals();
-  if (!CFG.URL) toast('本地模式：配置云端后全站共享');
-  const first = isAuthor() ? (S.music || []).slice().sort(byTime)[0] : null;
-  if (first && first.url) { autoPlayTried = true; play(first.url, null, true); }
+  if (!CFG.网址) toast('本地模式：配置云端后全站共享');
+  const 第一 = isAuthor() ? (没有.音乐 || []).slice().sort(bytime)[0] : 无效的;
+  if (第一 && 第一.url) { autoPlayTried = true; play(第一.url, 无效的, true); }
 }
-async function pv() {
-  if (sessionStorage.getItem('pv')) return; sessionStorage.setItem('pv', '1');
-  S.stats = S.stats || { pv: 0, uv: 0 };
-  S.stats.pv++; S.stats.uv++;
-  await DB.save({ stats: S.stats }); paintStats();
+其他 功能 pv() {
+  if (sessionStorage.getitem('pv')) return; sessionStorage.setItem('pv', '1');
+  没有.stats = 没有.stats || { pv: 0, uv: 0 };
+  没有.stats.pv++; 没有.stats.uv++;
+  等候 DB.save({ stats: 没有.stats }); paintStats();
 }
-function bindNav() { $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go)); }
-function go(p) { view.page = p; render(); window.scrollTo({ top: 0 }); }
+功能 bindNav() { $$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go)); }
+功能 go(p) { 观点.页面 = p; 提供(); window.scrollTo({ top: 0 }); }
 
-function applySettings() {
-  const s = st();
+功能 applySettings() {
+  const s = 圣();
   document.title = s.siteTitle;
   $('#pageTitle').textContent = s.siteTitle;
   $('#topTitle').textContent = s.siteTitle;
